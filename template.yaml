@@ -525,24 +525,18 @@ spec:
           creationDate: ${{ parameters.creationDate }}
           useCaseTemplateId: urn:dmb:utm:snowflake-outputport-template:0.0.0
           infrastructureTemplateId: urn:dmb:itm:snowflake-outputport-provisioner:0
-          repoUrl: gitlab.com?owner=AgileDMBSandbox%2F${{orgname}}%2Fmesh.repository%2F${{
-            parameters.domain | replace(r/domain:| |-/, "") }}%2F${{
-            parameters.dataproduct.split(".")[1] | replace(r/ |-/g, "")
-            }}&repo=${{ parameters.name.split(" ") | join("") | lower }}
+          repoUrl: github.com?owner=systemationbv&repo=${{ parameters.name.split(" ") | join("") | lower }}
           rootDirectory: .
           artifact_id: ${{ parameters.name }}
           useCaseTemplateVersion: 0.0.0
     - id: publish
       name: Publish
-      action: witboostMeshComponent:publish:gitlab
+      action: witboostMeshComponent:publish:github
       input:
         allowedHosts:
-          - gitlab.com
+          - github.com
         description: This is ${{ parameters.name }}
-        repoUrl: gitlab.com?owner=AgileDMBSandbox%2F${{orgname}}%2Fmesh.repository%2F${{
-          parameters.domain | replace(r/domain:| |-/, "") }}%2F${{
-          parameters.dataproduct.split(".")[1] | replace(r/ |-/g, "")
-          }}&repo=${{ parameters.name.split(" ") | join("") | lower }}
+        repoUrl: github.com?owner=systemationbv&repo=${{ parameters.name.split(" ") | join("") | lower }}
         rootDirectory: .
         dataproduct: ${{ parameters.dataproduct }}
     - id: register
